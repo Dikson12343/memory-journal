@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body>
+<a class="go-back" href="/">⬅ Go Back</a>
+<div class="header">📊 UPI Fraud Detection Admin Dashboard</div>
+<div class="container">
+<div class="cards">
+<a class="card total" href="/history?type=all"><h3>Total Transactions</h3><p>{{ total }}</p></a>
+<a class="card fraud" href="/history?type=fraud"><h3>Fraud Cases 🚨</h3><p>{{ fraud }}</p></a>
+<a class="card safe" href="/history?type=safe"><h3>Safe Transactions ✅</h3><p>{{ safe }}</p></a>
+</div>
+<div class="chart">
+<h2>Fraud vs Safe Pie Chart</h2>
+<img alt="Pie Chart" src="/static/chart.png"/>
+</div>
+<div class="single-action">
+<a class="home-btn" href="/">⬅ Back to Home Page</a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>UPI Screenshot Detection</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+<style>
+.container{width:500px;max-width:92%;margin:auto;margin-top:50px;background:#13203b;padding:35px;border-radius:15px;text-align:center;box-shadow:0 0 20px rgba(0,0,0,.5)}h1{margin-bottom:25px}button{margin-top:25px;padding:12px 20px;background:#8b5cf6;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px;transition:.3s}button:hover{background:#7c3aed;transform:scale(1.05)}img{width:100%;margin-top:25px;border-radius:10px;border:3px solid white}.result{margin-top:25px;font-size:30px;font-weight:bold}.real{color:#4ade80}.fake{color:#f87171}.notes{margin-top:25px;background:#1e293b;padding:20px;border-radius:12px;text-align:left;line-height:1.8;font-size:15px}.notes h3{margin-top:0;color:#60a5fa}
+</style>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body class="animated-bg">
+<a class="go-back" href="/detect">⬅ Go Back</a>
+<div class="container fade-in">
+<h1>🖼 UPI Screenshot Detection</h1>
+<form enctype="multipart/form-data" method="POST">
+<input accept="image/*" name="image" required="" type="file"/>
+<input name="amount" placeholder="Enter Transaction Amount" required="" type="number"/>
+<button type="submit">Detect Screenshot</button>
+</form>
+
+    {% if image_path %}<img src="/{{ image_path }}"/>{% endif %}
+
+    {% if result %}
+        {% if "REAL" in result %}<div class="result real">{{ result }}</div>{% else %}<div class="result fake">{{ result }}</div>{% endif %}
+        <div class="notes"><h3>📌 ML Detection Notes</h3><p>{{ reason }}</p></div>
+    {% endif %}
+    <br/><br/>
+<a class="btn-link" href="/detect">Back to Transaction Page</a>
+</div>
+</body>
+</html>

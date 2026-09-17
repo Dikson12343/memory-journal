@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>User Signup</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body class="animated-bg">
+<a class="go-back" href="/login">⬅ Go Back</a>
+<div class="login-box fade-in">
+<div class="icon">🛡️</div>
+<h1>User Signup</h1>
+<p class="subtitle">Create your user account</p>
+<form method="POST">
+<input name="username" placeholder="Create Username" required="" type="text"/>
+<input name="password" placeholder="Create Password" required="" type="password"/>
+<button class="btn" type="submit">Signup</button>
+</form>
+<p class="small-text">Already have account? <a href="/user_login">Login</a></p>
+<p><a href="/home">Back to Home</a></p>
+</div>
+</body>
+</html>

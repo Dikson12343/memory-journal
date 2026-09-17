@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Create Admin Account</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body class="animated-bg">
+<a class="go-back" href="/admin_login">⬅ Go Back</a>
+<div class="login-box fade-in">
+<div class="icon">🛡️</div>
+<h1>Create Admin Account</h1>
+<p class="subtitle">Create your own admin username and password.</p>
+<form action="/admin_signup" method="POST">
+<input name="username" placeholder="Create Admin Username" required="" type="text"/>
+<input name="password" placeholder="Create Admin Password" required="" type="password"/>
+<button class="btn pulse" type="submit">Create Admin</button>
+</form>
+<p class="small-text">Already have admin account? <a href="/admin_login">Login</a></p>
+</div>
+</body>
+</html>

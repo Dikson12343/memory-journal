@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>ML Result</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body class="animated-bg">
+<a class="go-back" href="/detect">⬅ Go Back</a>
+<div class="result-card fade-in">
+    {% if "Fraud" in result %}
+    <h1 class="result-fraud">{{ result }}</h1>
+    {% else %}
+    <h1 class="result-safe">{{ result }}</h1>
+    {% endif %}
+
+    <div class="ai-box typing">
+<h3>🤖 ML AI Chatbot Explanation</h3>
+<p>{{ chatbot_message }}</p>
+</div>
+<div class="mini-card">
+<h3>Error / Suspicious Location</h3>
+<p>{{ error_location }}</p>
+</div>
+<div class="mini-card">
+<h3>ML Model Status</h3>
+<p>{{ anomaly_message }}</p>
+</div>
+<a class="btn-link" href="/detect">Check Again</a>
+<a class="btn-link admin" href="/image_detect">Screenshot Detection</a>
+<a class="btn-link" href="/">Home</a>
+</div>
+</body>
+</html>

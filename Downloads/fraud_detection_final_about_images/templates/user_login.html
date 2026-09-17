@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>User Login</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body class="animated-bg">
+<a class="go-back" href="/login">⬅ Go Back</a>
+<div class="login-box fade-in">
+<div class="icon">👤</div>
+<h1>User Login</h1>
+<p class="subtitle">Login to check transactions using ML fraud detection.</p>
+<form action="/user_login" method="POST">
+<input name="username" placeholder="User Username" required="" type="text"/>
+<input name="password" placeholder="User Password" required="" type="password"/>
+<button class="btn pulse" type="submit">Login</button>
+</form>
+<p class="small-text">New user? <a href="/signup">Create account</a></p>
+</div>
+</body>
+</html>

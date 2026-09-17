@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Fraud Detection</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body class="animated-bg">
+<a class="go-back" href="/">⬅ Go Back</a>
+<nav class="navbar slide-down">
+<h2>Fraud Detection</h2>
+<div>
+<a href="/detect">Check Transaction</a>
+<a href="/image_detect">Screenshot Detection</a>
+<a href="/chatbot">ML AI Chatbot</a>
+<a href="/about">About Us</a>
+<a href="/logout">Logout</a>
+</div>
+</nav>
+<div class="form-box fade-in wide-form">
+<h2>Check Transaction</h2>
+<p class="subtitle">Enter the transaction details. The ML algorithm checks risk and finds suspicious/error location.</p>
+<form method="POST">
+<label>1. Amount</label>
+<input name="amount" placeholder="Enter Amount" required="" step="0.01" type="number"/>
+<label>2. Transaction of Vendor</label>
+<input name="vendor" placeholder="Vendor / Merchant Name" required="" type="text"/>
+<label>3. Account Number</label>
+<input name="account_number" placeholder="Account Number" required="" type="text"/>
+<label>4. Location</label>
+<input name="location" placeholder="Location / City" required="" type="text"/>
+<label>5. Time / Date</label>
+<input name="txn_datetime" required="" type="datetime-local"/>
+<button class="btn pulse" type="submit">Run ML Detection</button>
+</form>
+</div>
+</body>
+</html>

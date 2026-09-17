@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>ML AI Chatbot</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body class="animated-bg">
+<a class="go-back" href="/detect">⬅ Go Back</a>
+<nav class="navbar slide-down">
+<h2>ML AI Chatbot</h2>
+<div>
+<a href="/detect">Fraud Detection</a>
+<a href="/about">About Us</a>
+<a href="/logout">Logout</a>
+</div>
+</nav>
+<div class="chat-container fade-in">
+<div class="chat-header">🤖 AI Fraud Assistant</div>
+<div class="chat-message bot">
+        Hello! I am your ML AI chatbot. I can explain fraud score, suspicious location, device risk, transaction frequency, and report result.
+    </div>
+
+    {% if reply %}
+    <div class="chat-message bot typing">{{ reply }}</div>
+    {% endif %}
+
+    <form class="chat-form" method="POST">
+<input name="question" placeholder="Ask about fraud detection..." required="" type="text"/>
+<button class="btn" type="submit">Ask</button>
+</form>
+</div>
+</body>
+</html>

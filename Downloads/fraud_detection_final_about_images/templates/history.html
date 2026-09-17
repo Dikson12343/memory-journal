@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Transaction History</title>
+<link href="/static/css/style.css" rel="stylesheet"/>
+<style>
+body{margin:0;padding:0;font-family:Arial;background:#020f2b;color:white}.header{background:#13203b;padding:20px;text-align:center;font-size:28px;font-weight:bold}.container{width:94%;margin:auto;margin-top:30px;overflow-x:auto}table{width:100%;border-collapse:collapse;background:white;color:black;border-radius:10px;overflow:hidden}th{background:#3b82f6;color:white;padding:15px}td{padding:12px;text-align:center;border-bottom:1px solid #ddd}tr:hover{background:#f1f5f9}.back-btn{margin-top:20px;display:inline-block;padding:12px 20px;background:#22c55e;color:white;text-decoration:none;border-radius:8px}.back-btn:hover{background:#16a34a}
+</style>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body>
+<a class="go-back" href="/dashboard">⬅ Go Back</a>
+<div class="header">📜 Transaction History</div>
+<div class="container">
+<table>
+<tr><th>ID</th><th>Amount</th><th>Vendor</th><th>Account Number</th><th>Location</th><th>Time / Date</th><th>Result</th></tr>
+{% for row in data %}
+<tr>
+<td>{{ row[0] }}</td><td>₹{{ row[1] }}</td><td>{{ row[7] or 'Old Data' }}</td><td>{{ row[8] or '-' }}</td><td>{{ row[4] }}</td><td>{{ row[9] or row[2] }}</td><td>{{ row[6] }}</td>
+</tr>
+{% endfor %}
+</table>
+<br/><a class="back-btn" href="/dashboard">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

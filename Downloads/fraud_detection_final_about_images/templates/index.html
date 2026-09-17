@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>UPI Fraud Detection</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f5f7fa;
+}
+.container {
+    width: 400px;
+    margin: auto;
+    margin-top: 80px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+h2 {
+    text-align: center;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+}
+.logout {
+    float: right;
+}
+</style>
+
+
+<style id="uploaded-fraud-background">
+body{
+    background-image: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('/static/images/fraud_background_uploaded.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+</style>
+</head>
+<body>
+<a class="logout" href="/logout">Logout</a>
+<div class="container">
+<h2>UPI Fraud Detection</h2>
+<form method="POST">
+<input name="amount" placeholder="Amount" type="number"/>
+<input name="hour" placeholder="Hour (0-23)" type="number"/>
+<input name="device" placeholder="Device (1=new,0=old)" type="number"/>
+<button type="submit">Check Transaction</button>
+</form>
+</div>
+</body>
+</html>
